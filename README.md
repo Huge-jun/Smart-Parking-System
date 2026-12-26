@@ -1,8 +1,8 @@
 # Smart Parking System | 입·출차 카메라와 실시간 통신
 
-**5인 팀 프로젝트 · 박태준 · 카메라 및 네트워크 통신 담당**
+**5인 팀 프로젝트 · 박태준 · 시스템 아키텍처 설계 및 카메라·네트워크 통신 담당**
 
-차량이 차단기 앞에 도착하면 어떤 카메라의 어느 프레임을 번호판 인식에 사용해야 할까요? 저는 입구와 출구의 영상을 별도 경로로 전송하고, 센서 신호가 들어오면 메인 서버가 해당 방향의 최신 JPEG를 골라 인식 결과를 돌려받는 통신 흐름을 담당했습니다.
+차량이 차단기 앞에 도착하면 어떤 카메라의 어느 프레임을 번호판 인식에 사용해야 할까요? 저는 카메라, ESP32, 메인 서버, AI 모듈 사이의 데이터 흐름과 통신 구조를 설계했습니다. 입구와 출구의 영상을 별도 경로로 전송하고, 센서 신호가 들어오면 메인 서버가 해당 방향의 최신 JPEG를 골라 인식 결과를 돌려받는 통신 흐름을 담당했습니다.
 
 [전체 시연](https://github.com/user-attachments/assets/d7a5715a-bdbe-41e3-a171-3eb0294c5739) · [정면 시연](https://github.com/user-attachments/assets/0d103d21-2599-4b68-a5f8-4182db57f63c) · [카메라 송신 코드](camera_sender.py) · [서버 통신 모듈](mainServer/)
 
@@ -10,6 +10,7 @@
 
 | 구현 범위 | 처리 방식 | 관련 코드 |
 |---|---|---|
+| 시스템 아키텍처 설계 | 영상 스트림과 센서 이벤트를 메인 서버에서 연결하고 OCR 결과를 입·출차 처리로 전달 | [서버 연결부](mainServer/mainServer.py#L2013-L2044) |
 | 입·출차 카메라 동시 송신 | Linux에서 카메라를 탐색하고 장치별 스레드로 촬영·압축·송신 | [CameraSender](camera_sender.py#L37-L178) |
 | UDP 영상 수신 | 프레임별로 조각을 모아 순서대로 재조립하고 완성된 JPEG를 공유 | [CameraReceiver](mainServer/Camera_network.py#L17-L91) |
 | 센서와 영상 연결 | 입차·출차 이벤트에 맞는 카메라를 선택해 OCR을 요청하고 결과를 ESP32로 반환 | [입차 처리](mainServer/ESP32_network.py#L164-L202) · [출차 처리](mainServer/ESP32_network.py#L214-L245) |
@@ -98,7 +99,7 @@ python3 camera_sender.py
 | 이준성 | 메인서버, DB, GUI |
 | 김선우 | AI 모델, OCR |
 | 송주한 | ESP32, 하드웨어 |
-| 박태준 | 카메라 및 네트워크 통신 |
+| 박태준 | 시스템 아키텍처 설계, 카메라 및 네트워크 통신 |
 
 ![스마트 주차 시스템 전체 구성](https://github.com/user-attachments/assets/8de31d9c-90a5-4333-aa51-a93ca61c86d0)
 
